@@ -13,6 +13,30 @@ footer, and exposes it to the agent as a tool.
 
 ## Install
 
+### From GitHub
+
+The plugin lives in the `plugins/strata-load` subdirectory of
+[`sergeygalkin/opencode`](https://github.com/sergeygalkin/opencode), so use
+the `::path:` selector:
+
+```sh
+opencode plugin add 'github:sergeygalkin/opencode#main::path:plugins/strata-load'
+```
+
+Or add it to the `plugins` array of `~/.config/opencode/opencode.json`:
+
+```json
+{
+  "plugins": [
+    "github:sergeygalkin/opencode#main::path:plugins/strata-load"
+  ]
+}
+```
+
+Follows `main` (auto-updated); pin a tag or commit hash to freeze the version.
+
+### Manual
+
 Copy this directory to your OpenCode plugins folder (auto-discovered, no
 config edits needed):
 
@@ -22,7 +46,10 @@ cp -r strata-load ~/.config/opencode/plugins/
 
 ## Configure
 
-Create `config.json` next to the plugin files (git-ignored, holds your key):
+The repo's `config.json` is git-ignored (it holds your key), so after a
+GitHub install create the config yourself — either next to the installed
+plugin files or at `~/.config/opencode/plugins/strata-load/config.json`,
+whichever you prefer:
 
 ```json
 {
