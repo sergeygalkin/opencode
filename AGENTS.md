@@ -19,6 +19,9 @@ Repository: https://github.com/sergeygalkin/opencode
   - `config.example.json` — public template; the real `config.json` is
     git-ignored (it holds secrets such as API keys);
   - `README.md` — user-facing install and configuration instructions.
+- `tools/<name>/` — standalone shell scripts used by the plugins (and by
+  hand); each has its own `README.md` (e.g. `tools/say` — text-to-speech
+  through a Capsula-mini speaker).
 
 ## Plugins
 
@@ -29,6 +32,15 @@ Shows the live load of a Strata inference server in the OpenCode TUI footer
 matching GUI panel/status strip for OpenCode Desktop, and registers the
 `strata_load` tool for the agent. Polls `GET /metrics` with a Bearer token;
 see the plugin README.
+
+### `plugins/capsula-mini`
+
+Announces OpenCode activity through a Capsula-mini speaker: subscribes to
+server events (turn results, permission requests, questions) and speaks
+phrases via `tools/say/say.sh` (piper → WAV → SSH → `paplay`); also drives
+the speaker's display (question instead of the clock, FIN after a finished
+task). Configured entirely through the plugin's `options`
+(`script`, `ip`, `enabled`, `minSeconds`, `debug`); see the plugin README.
 
 ## Conventions
 

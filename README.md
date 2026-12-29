@@ -7,6 +7,13 @@ Public [OpenCode](https://opencode.ai) v2 plugins by Sergey Galkin.
 | Plugin | Description |
 | --- | --- |
 | [strata-load](plugins/strata-load/README.md) | Live load of a Strata inference server: TUI footer (CPU, GPU, VRAM, temperature) plus an OpenCode Desktop GUI panel/status strip, and a `strata_load` agent tool |
+| [capsula-mini](plugins/capsula-mini/README.md) | Announces OpenCode activity through a Capsula-mini speaker: finished/failed turns, permission requests and questions are spoken aloud and shown on the speaker's display |
+
+## Tools
+
+| Tool | Description |
+| --- | --- |
+| [say](tools/say) | Speak arbitrary text through a Capsula-mini speaker: piper synthesizes a WAV, which is played over SSH with `paplay` |
 
 ## Install a plugin
 
