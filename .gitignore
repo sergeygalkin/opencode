@@ -224,3 +224,6 @@ __marimo__/
 
 # local config files with secrets (real keys); publish config.example.json instead
 config.json
+
+# macOS
+.DS_Store
