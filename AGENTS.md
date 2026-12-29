@@ -8,10 +8,14 @@ Repository: https://github.com/sergeygalkin/opencode
 - `plugins/<name>/` — one self-contained OpenCode v2 plugin package per
   directory:
   - `package.json` — `name`, `type: "module"`, `exports` with `.` (server
-    part) and `./tui` (TUI part);
+    part), `./tui` (TUI part) and `./gui-experimental` (GUI part, pointing
+    at `gui/plugin.toml`);
   - `index.ts` — server part (tools, events);
   - `tui.tsx` — TUI part (footer/sidebar slots, `/** @jsxImportSource
     @opentui/solid */`);
+  - `gui/` — GUI part for OpenCode Desktop: `plugin.toml` manifest plus the
+    window half (`init.ts`, `plugin.defineWindow`, see
+    <https://opencode.ai/docs/build/plugins/gui/>);
   - `config.example.json` — public template; the real `config.json` is
     git-ignored (it holds secrets such as API keys);
   - `README.md` — user-facing install and configuration instructions.
@@ -21,9 +25,10 @@ Repository: https://github.com/sergeygalkin/opencode
 ### `plugins/strata-load`
 
 Shows the live load of a Strata inference server in the OpenCode TUI footer
-(CPU, GPU, VRAM, temperature; colour-coded by load, grey when offline) and
-registers the `strata_load` tool for the agent. Polls `GET /metrics` with a
-Bearer token; see the plugin README.
+(CPU, GPU, VRAM, temperature; colour-coded by load, grey when offline), a
+matching GUI panel/status strip for OpenCode Desktop, and registers the
+`strata_load` tool for the agent. Polls `GET /metrics` with a Bearer token;
+see the plugin README.
 
 ## Conventions
 

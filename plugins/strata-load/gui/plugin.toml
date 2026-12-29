@@ -1,0 +1,8 @@
+#:schema ../node_modules/@opencode/plugin/gui-experimental/plugin.schema.json
+id = "strata-load"
+name = "Strata Load"
+version = "1.0.0"
+contract = "1.22"
+entry = "init.ts"
+description = "Live load of the Strata inference server: panel, status strip and toggle command"
+capabilities = ["server-rpc"]

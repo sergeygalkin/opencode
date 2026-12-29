@@ -1,11 +1,10 @@
 /** @jsxImportSource @opentui/solid */
-// Плагин OpenCode: загрузка сервера Strata (TUI-часть).
+// OpenCode plugin: Strata server load (TUI part).
 //
-// Опрашивает /metrics раз в intervalMs и показывает в футере
-// CPU / GPU / VRAM / температуру. Если сервер недоступен —
-// «strata: offline» серым.
+// Polls /metrics every intervalMs and shows CPU / GPU / VRAM / temperature
+// in the footer. When the server is unreachable, shows grey "strata: offline".
 //
-// Настройки — config.json рядом с плагином (см. index.ts).
+// Settings live in config.json next to the plugin (see index.ts).
 
 import { Plugin } from "@opencode/plugin/tui"
 import { createSignal } from "solid-js"
@@ -38,7 +37,7 @@ function loadConfig(): Config {
     try {
       return { ...DEFAULTS, ...JSON.parse(readFileSync(path, "utf8")) }
     } catch {
-      // Пробуем следующий кандидат.
+      // Try the next candidate.
     }
   }
   return DEFAULTS
@@ -73,8 +72,8 @@ function format(m: Record<string, unknown>): { text: string; fg: string } {
     parts.push(`VRAM ${vramUsed.toFixed(1)}/${vramTotal.toFixed(1)}G`)
   if (temp !== null) parts.push(`${temp.toFixed(0)}°C`)
   if (parts.length === 0) throw new Error("no hardware metrics")
-  // Цвет по вычислительной нагрузке: CPU/GPU util.
-  // VRAM не участвует — это объём, а не загрузка (всегда ~90%+).
+  // Colour by compute load: CPU/GPU util.
+  // VRAM does not count — it is capacity, not load (always ~90%+).
   const peak = Math.max(cpu ?? 0, gpu ?? 0)
   const fg = peak >= 80 ? COLORS.high : peak >= 30 ? COLORS.mid : COLORS.low
   return { text: `⚡ ${parts.join(" · ")}`, fg }
