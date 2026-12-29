@@ -222,5 +222,5 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-# strata-load: local config with the real API key (see config.example.json)
-plugins/strata-load/config.json
+# local config files with secrets (real keys); publish config.example.json instead
+config.json
