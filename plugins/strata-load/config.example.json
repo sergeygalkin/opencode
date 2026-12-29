@@ -1,0 +1,6 @@
+{
+  "url": "http://127.0.0.1:8080/metrics",
+  "apiKey": "sk-strata-YOUR-KEY-HERE",
+  "intervalMs": 5000,
+  "timeoutMs": 2500
+}

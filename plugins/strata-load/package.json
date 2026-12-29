@@ -1,0 +1,8 @@
+{
+  "name": "strata-load",
+  "type": "module",
+  "exports": {
+    ".": "./index.ts",
+    "./tui": "./tui.tsx"
+  }
+}
