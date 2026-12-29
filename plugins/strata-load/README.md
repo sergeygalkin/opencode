@@ -16,6 +16,16 @@ footer, and exposes it to the agent as a tool.
 - **Server part** (`index.ts`) — registers the `strata_load` tool so the
   agent can ask for the current load at any time.
 
+OpenCode Desktop:
+
+![Strata panel in OpenCode Desktop](pic-1.png)
+
+![Strata status strip and panel in OpenCode Desktop](pic-2.png)
+
+TUI:
+
+![Strata load in the TUI footer](pic-3.png)
+
 ## Install
 
 ### From GitHub
