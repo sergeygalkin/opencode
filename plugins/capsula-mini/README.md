@@ -9,6 +9,10 @@ phrases through [`tools/say`](../../tools/say) (piper synthesizes a WAV,
 which is played on the speaker over SSH). It also drives the speaker's
 display: the question is shown instead of the clock while an answer is
 expected, and a FIN indicator appears for 10 minutes after a finished task.
+An answer is expected not only when the last assistant message ends with a
+question mark, but also on explicit wait phrases («Ожидаю "да".»,
+«Подтвердите выполнение.»). Permission requests are announced as a short
+«Ожидаю разрешения.» without reading out the full command list.
 
 Sessions of the speaker's own voice agent (`micro_agent`, MicroPython on the
 device) run through the same OpenCode server; their events are ignored so

@@ -116,8 +116,15 @@ function clean(text) {
     .slice(0, MAX_LEN)
 }
 
+const WAITING_PATTERNS = [
+  /[?？]$/,
+  /(ожидаю|жду|жди|дождись)[^.!?]{0,80}$/,
+  /(подтвердите|напишит[её]|ответь|выбер[её]т?е?)[^.!?]{0,80}$/,
+  /(^|\s)(да|yes)(\s*[/|-]\s*(нет|no)|(\s*,?\s*)или\s*(нет|no))[^.!?]{0,40}$/i,
+]
+
 // Ждёт ли ассистент ответа: последнее его сообщение заканчивается
-// вопросом (или есть форма с вопросом).
+// вопросом, формой выбора или просьбой подтвердить.
 async function waitsForAnswer(ctx, sessionID) {
   try {
     const result = await ctx.session.context({ sessionID })
@@ -130,7 +137,7 @@ async function waitsForAnswer(ctx, sessionID) {
         .map((part) => part.text)
         .join(" ")
       const trimmed = text.replace(/[`*_>#\s]+$/g, "").trim()
-      return /[?？]$/.test(trimmed)
+      return WAITING_PATTERNS.some((pattern) => pattern.test(trimmed))
     }
   } catch (error) {
     console.error("capsula-say: не удалось прочитать контекст", error)
@@ -149,10 +156,9 @@ async function speechFor(ctx, event, asks = false) {
     case "session.execution.interrupted":
       return "Задача прервана."
     case "permission.asked": {
-      const details = clean(
-        [data.message, data.action, ...(data.resources ?? [])].join(" "),
-      )
-      return details ? `Ожидаю разрешения. ${details}` : "Ожидаю разрешения."
+      // Полный текст запроса (action + ресурсы) не зачитываем —
+      // он длинный и в голосе бесполезен, детали видны в интерфейсе.
+      return "Ожидаю разрешения."
     }
     case "form.created": {
       const form = data.form ?? {}
